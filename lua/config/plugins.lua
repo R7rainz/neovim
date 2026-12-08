@@ -64,6 +64,7 @@ vim.pack.add({
     { src = github("rose-pine/neovim"), name = "rose-pine" },
     { src = github("rebelot/kanagawa.nvim") },
     { src = github("ellisonleao/gruvbox.nvim") },
+    { src = github("vague-theme/vague.nvim") },
     { src = github("AvengeMedia/base46") },
     { src = github("andweeb/presence.nvim"), version = "main" },
 }, { confirm = false, load = true })
@@ -290,7 +291,8 @@ local function setup_ui_highlights()
         foreground = color("Normal", "fg", "#e7e2db"),
         bright = color("Normal", "fg", "#f7f1e6"),
         muted = color("Comment", "fg", "#73777d"),
-        block = color("WinSeparator", "fg", "#282a30"),
+        -- The theme's selection colour: dark in every dark theme (the split-line colour was light in Vague).
+        block = color("Visual", "bg", "#282a30"),
         blue = color("Directory", "fg", "#7e91aa"),
         green = color("String", "fg", "#88998c"),
         red = color("DiagnosticError", "fg", "#ec8a73"),
@@ -330,6 +332,26 @@ end
 vim.api.nvim_create_autocmd("ColorScheme", {
     desc = "Keep statusline and tabline aligned with the active theme",
     callback = setup_ui_highlights,
+})
+
+-- No bold text anywhere (user preference): once the theme and the UI colours above are set,
+-- strip bold from every highlight group. Registered after setup_ui_highlights so it runs after it.
+local function strip_bold()
+    for name, hl in pairs(vim.api.nvim_get_hl(0, {})) do
+        if hl.bold or (hl.cterm and hl.cterm.bold) then
+            hl.bold = nil
+            hl.default = nil -- a "default" group would ignore the update (mini.hipatterns' TODO/FIXME tags)
+            if hl.cterm then
+                hl.cterm.bold = nil
+            end
+            vim.api.nvim_set_hl(0, name, hl)
+        end
+    end
+end
+
+vim.api.nvim_create_autocmd("ColorScheme", {
+    desc = "No bold text",
+    callback = strip_bold,
 })
 
 -- Statusline (lualine, see lua/config/statusline.lua) and buffer tabline.
@@ -481,6 +503,15 @@ require("kanagawa").setup({
 })
 
 require("gruvbox").setup({ contrast = "hard", transparent_mode = true })
+
+require("vague").setup({
+    transparent = true,
+    bold = false,
+    -- Vague draws the selected completion item in reverse video: a near-white bar.
+    on_highlights = function(hl, c)
+        hl.PmenuSel = { bg = c.visual }
+    end,
+})
 
 local transparent_groups = {
     "Normal",

@@ -231,6 +231,7 @@ local function pick_theme()
         { label = "Gruvbox (dark hard)", name = "gruvbox" },
         { label = "Gruvbox (light soft)", name = "gruvbox-light" },
         { label = "Kanagawa", name = "kanagawa" },
+        { label = "Vague", name = "vague" },
         { label = "Rosé Pine", name = "rose-pine" },
         { label = "Solarized Osaka", name = "solarized-osaka" },
         { label = "Edge (dark)", name = "edge" },

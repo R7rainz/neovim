@@ -3,7 +3,7 @@ assert(vim.o.tabstop == 4 and vim.o.shiftwidth == 4, "four-space indentation is 
 assert(vim.o.wrap, "long-line soft wrapping is not active")
 assert(
     vim.tbl_contains(
-        { "base46-gruvchad", "edge", "gruvbox", "gruvbox-light", "kanagawa", "rose-pine", "solarized-osaka", "tokyonight-night" },
+        { "base46-gruvchad", "edge", "gruvbox", "gruvbox-light", "kanagawa", "rose-pine", "solarized-osaka", "tokyonight-night", "vague" },
         vim.g.colors_name
     ),
     "configured colorscheme did not load"
@@ -27,7 +27,7 @@ assert(vim.fn.maparg("<leader>w]", "n") ~= "", "side explorer grow fallback is m
 assert(vim.fn.maparg("<C-h>", "n") ~= "", "pane navigation mapping is missing")
 assert(vim.fn.maparg("<leader>zh", "n") ~= "", "horizontal scrolling mapping is missing")
 assert(vim.fn.maparg("<S-ScrollWheelUp>", "n") ~= "", "mouse horizontal scrolling mapping is missing")
-assert(#vim.pack.get(nil, { info = false }) == 18, "unexpected plugin count")
+assert(#vim.pack.get(nil, { info = false }) == 19, "unexpected plugin count")
 local diff_config = require("mini.diff").config
 assert(diff_config.view.style == "sign", "mini.diff sign view is not active")
 assert(

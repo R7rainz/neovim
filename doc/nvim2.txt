@@ -351,6 +351,7 @@ The configured dark colorschemes are:
     :colorscheme gruvbox-light    Gruvbox light, soft contrast, own background
     :colorscheme kanagawa         Kanagawa Dragon, transparent background
     :colorscheme rose-pine        Rosé Pine (main) palette
+    :colorscheme vague            Vague, dark low-contrast palette
     :colorscheme tokyonight-night Tokyo Night dark palette
     :Theme                        interactive chooser
 

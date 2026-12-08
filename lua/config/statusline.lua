@@ -91,18 +91,53 @@ end
 
 local function define_bold()
     -- pretty_path needs a Bold group; most colorschemes (solarized-osaka included) lack one.
-    vim.api.nvim_set_hl(0, "Bold", { bold = true, default = true })
+    -- Kept plain: the user doesn't want bold text.
+    vim.api.nvim_set_hl(0, "Bold", { default = true })
 end
 
 -- The colorscheme's own lualine colours, filled across the whole bar. The cached "auto"
 -- theme is dropped first so a :colorscheme switch rebuilds it from the new scheme.
-local function colorscheme_theme()
+local function pick_theme()
     -- lualine has no "gruvbox-light" theme by that name (auto would guess a black bar).
     if vim.g.colors_name == "gruvbox-light" then
         return require("lualine.themes.gruvbox_light")
     end
+    -- vague.nvim ships no lualine theme (auto would guess a black bar); this uses its palette.
+    if vim.g.colors_name == "vague" then
+        local function mode(color)
+            return {
+                a = { fg = "#141415", bg = color },
+                b = { fg = "#cdcdcd", bg = "#333738" },
+                c = { fg = "#cdcdcd", bg = "#252530" },
+            }
+        end
+        return {
+            normal = mode("#6e94b2"),
+            insert = mode("#7fa563"),
+            visual = mode("#aeaed1"),
+            replace = mode("#d8647e"),
+            command = mode("#f3be7c"),
+            inactive = mode("#606079"),
+        }
+    end
     package.loaded["lualine.themes.auto"] = nil
     return require("lualine.themes.auto")
+end
+
+-- No bold: lualine themes often set gui = "bold" on the mode block. Copied so the cached theme
+-- modules stay untouched.
+local function colorscheme_theme()
+    local theme = vim.deepcopy(pick_theme())
+    for _, mode in pairs(theme) do
+        if type(mode) == "table" then
+            for _, section in pairs(mode) do
+                if type(section) == "table" then
+                    section.gui = nil
+                end
+            end
+        end
+    end
+    return theme
 end
 
 function M.setup()
@@ -157,7 +192,7 @@ function M.setup()
                         return vim.fn.reg_recording() ~= ""
                     end,
                     color = function()
-                        return { fg = fg("DiagnosticError"), gui = "bold" }
+                        return { fg = fg("DiagnosticError") }
                     end,
                 },
                 { "diagnostics", symbols = icons.diagnostics },

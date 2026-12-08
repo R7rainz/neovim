@@ -20,6 +20,7 @@ local supported_themes = {
     gruvbox = true,
     ["gruvbox-light"] = true,
     kanagawa = true,
+    vague = true,
     ["rose-pine"] = true,
     ["solarized-osaka"] = true,
     ["tokyonight-night"] = true,
